@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A minimal calculator with strict decimal input validation." />
+    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M18 26h28M18 38h28' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>Calculator</title>
+    <script>
+      // Apply the saved theme before first paint (avoids a light/dark flash).
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="calculator" aria-label="Calculator">
+        <header class="topbar">
+          <span class="brand">Calculator</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path
+                d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+          </button>
+        </header>
+
+        <div class="display">
+          <div class="expression" id="expression" data-testid="expression"></div>
+          <output class="value" id="value" data-testid="display" aria-live="polite">0</output>
+          <div class="notice" id="notice" data-testid="notice" role="status"></div>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button type="button" class="key key--fn" data-action="clear" aria-label="Clear">AC</button>
+          <button type="button" class="key key--fn" data-action="toggleSign" aria-label="Toggle sign">+/−</button>
+          <button type="button" class="key key--fn" data-action="backspace" aria-label="Backspace">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z" />
+              <path d="M12 9.5l5 5M17 9.5l-5 5" />
+            </svg>
+          </button>
+          <button type="button" class="key key--op" data-action="operator" data-operator="/" aria-label="Divide">÷</button>
+
+          <button type="button" class="key" data-action="digit" data-digit="7">7</button>
+          <button type="button" class="key" data-action="digit" data-digit="8">8</button>
+          <button type="button" class="key" data-action="digit" data-digit="9">9</button>
+          <button type="button" class="key key--op" data-action="operator" data-operator="*" aria-label="Multiply">×</button>
+
+          <button type="button" class="key" data-action="digit" data-digit="4">4</button>
+          <button type="button" class="key" data-action="digit" data-digit="5">5</button>
+          <button type="button" class="key" data-action="digit" data-digit="6">6</button>
+          <button type="button" class="key key--op" data-action="operator" data-operator="-" aria-label="Minus">−</button>
+
+          <button type="button" class="key" data-action="digit" data-digit="1">1</button>
+          <button type="button" class="key" data-action="digit" data-digit="2">2</button>
+          <button type="button" class="key" data-action="digit" data-digit="3">3</button>
+          <button type="button" class="key key--op" data-action="operator" data-operator="+" aria-label="Plus">+</button>
+
+          <button type="button" class="key key--wide" data-action="digit" data-digit="0">0</button>
+          <button type="button" class="key" data-action="point" aria-label="Decimal point">.</button>
+          <button type="button" class="key key--equals" data-action="equals" aria-label="Equals">=</button>
+        </div>
+
+        <p class="hint">
+          <span>Keyboard <kbd>0–9</kbd> <kbd>.</kbd> <kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>Enter</kbd> <kbd>⌫</kbd> <kbd>Esc</kbd></span>
+          <span>Paste a number with <kbd>Ctrl</kbd> + <kbd>V</kbd></span>
+        </p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
