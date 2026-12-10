@@ -38,35 +38,48 @@ function send(res: ServerResponse, status: number, body: unknown, headers: Recor
   res.end(json);
 }
 
+/** Bodies above this are not drained any more: the connection is dropped. */
+const MAX_DRAIN_BYTES = 64 * 1024;
+
+/**
+ * Reads the request body. The whole body is always consumed (bytes beyond
+ * MAX_BODY_BYTES are discarded) before we answer: replying while the client is
+ * still sending makes the socket close with unread data, which resets the TCP
+ * connection and the client sees ECONNRESET instead of our 413.
+ */
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
     let size = 0;
-    let tooLarge = false;
     req.on('data', (chunk: Buffer) => {
-      if (tooLarge) return;
       size += chunk.length;
-      if (size > MAX_BODY_BYTES) {
-        tooLarge = true;
-        reject(new HttpError(413, 'PAYLOAD_TOO_LARGE', `Body exceeds ${MAX_BODY_BYTES} bytes.`));
+      if (size > MAX_DRAIN_BYTES) {
+        reject(new HttpError(413, 'PAYLOAD_TOO_LARGE', 'Body far exceeds the limit.'));
+        req.destroy();
         return;
       }
-      chunks.push(chunk);
+      if (size <= MAX_BODY_BYTES) chunks.push(chunk);
     });
     req.on('end', () => {
-      if (!tooLarge) resolve(Buffer.concat(chunks).toString('utf8'));
+      if (size > MAX_BODY_BYTES) {
+        reject(new HttpError(413, 'PAYLOAD_TOO_LARGE', `Body exceeds ${MAX_BODY_BYTES} bytes.`));
+      } else {
+        resolve(Buffer.concat(chunks).toString('utf8'));
+      }
     });
     req.on('error', reject);
   });
 }
 
 async function handleCalculate(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  // Consume the body first (see readBody) so every error reply is delivered cleanly.
+  const raw = await readBody(req);
+
   const contentType = req.headers['content-type'] ?? '';
   if (!/^application\/json(\s*;|$)/i.test(contentType)) {
     throw new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Content-Type must be application/json.');
   }
 
-  const raw = await readBody(req);
   let payload: unknown;
   try {
     payload = JSON.parse(raw);
@@ -97,7 +110,7 @@ export function createCalculatorServer(): Server {
   return createServer((req, res) => {
     route(req, res).catch((err: unknown) => {
       if (err instanceof HttpError) {
-        send(res, err.status, { ok: false, error: { code: err.code, message: err.message } }, { Connection: 'close' });
+        send(res, err.status, { ok: false, error: { code: err.code, message: err.message } });
         return;
       }
       /* v8 ignore start -- unexpected failures only */

@@ -77,6 +77,12 @@ describe('HTTP server', () => {
     expect(res.status).toBe(413);
   });
 
+  it('a huge body (> 64 KiB) is not drained: the connection is dropped', async () => {
+    await expect(post('x'.repeat(200 * 1024))).rejects.toThrow();
+    // The server stays healthy afterwards.
+    expect((await fetch(`${baseUrl}/api/health`)).status).toBe(200);
+  });
+
   it('wrong method -> 405 with Allow header', async () => {
     const res = await fetch(`${baseUrl}/api/calculate`);
     expect(res.status).toBe(405);
