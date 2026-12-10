@@ -720,6 +720,56 @@ Small fix: GitHub merges single line breaks within a paragraph, which would flat
 
 > 🔧 **PowerShell** · Regenerate transcript, PR, merge to main
 
+> 🔧 **Write** · `<claude-project-data>\memory\calculator-assignment-status.md`
+
+> 🔧 **Write** · `<claude-project-data>\memory\MEMORY.md`
+
+<div dir="auto">
+
+המטלה הושלמה ו-`v1.0.0` שוחררה. כל הבדיקות עוברות ב-CI, והאתר החי עובד.
+
+- **ריפו:** https://github.com/YaakovMoyal/ai-calculator
+- **אתר חי:** https://yaakovmoyal.github.io/ai-calculator/
+
+## על החסימה
+ניחשת נכון. כשבדקתי את מבנה קובץ הסשן הגולמי, הבדיקה נגעה גם ברשומות פנימיות שלא מוצגות לך, ומנגנון ההגנה עצר אותה. ה-Transcript נבנה עכשיו כמו שביקשת:
+- **נכלל:** ההודעות שלך, התשובות שלי ושורה אחת לכל פעולה שהרצתי.
+- **לא נכלל:** ה"מחשבות" הפנימיות שלי, הודעות מערכת ופלטים של כלים.
+
+הסקריפט מסנן מייל ומקצר נתיבים מקומיים, וסרקתי את הקבצים לפני שהעליתי אותם: לא נשארו בהם פרטים אישיים. הודעת החסימה עצמה מופיעה בקובץ כ"הודעת מערכת" ולא כתשובה שלי, כי גם אותה ראית בצ'אט.
+
+## מה נוסף בסשן הזה
+| קובץ | תוכן |
+|---|---|
+| `README.md` | באנגלית, עם תקציר בעברית: צילומי מסך, כללי ולידציה, ארכיטקטורה, תיעוד API ובדיקות. הסקשן **"How this was built with AI"** מתאר את תהליך העבודה, דוגמאות לפרומפטים שלך (תורגמו לאנגלית, ומסומן שכך), טבלה של הבעיות שה-AI מצא ותיקן, חלוקה של "מי עשה מה" ולקחים |
+| `CHANGELOG.md` | כל הגרסאות מ-`v0.1.0` עד `v1.0.0` |
+| `TRANSCRIPT.md` | נוצר מהסקריפט `scripts/export-transcript.mjs`, ואפשר להפיק אותו מחדש עם `npm run transcript` |
+
+בנוסף הוספתי לריפו קישור לאתר החי ותגיות (topics).
+
+## מצב סופי
+- **9 PRs** מוזגו, כל אחד אחרי CI ירוק.
+- **7 Releases:** ‏`v0.1.0` → ‏`v0.2.0` → ‏`v0.2.1` (תיקון באג) → ‏`v0.3.0` → ‏`v0.4.0` → ‏`v1.0.0`.
+- **בדיקות:** 247 בדיקות יחידה ושרת ו-58 בדיקות E2E.
+
+**תיקון לסיכום הקודם:** כתבתי שם 248 בדיקות יחידה ושרת. המספר הנכון הוא 247.
+
+**נקודה אחת פתוחה:** ה-Transcript מכסה את השיחה עד השחרור, אבל לא את ההודעה הזו. כדי להוסיף גם אותה, הרץ `npm run transcript` ועשה commit, או בקש ממני.
+
+</div>
+
+### 🧑 Developer (2026-12-10 16:19 UTC)
+
+<div dir="auto">
+
+תריץ
+
+</div>
+
+### 🤖 Claude
+
+> 🔧 **PowerShell** · Regenerate transcript, check leaks, PR, CI, merge
+
 ---
 
-*1 session(s), 5 developer messages, 124 actions.*
+*1 session(s), 6 developer messages, 127 actions.*
