@@ -706,6 +706,20 @@ Small fix: GitHub merges single line breaks within a paragraph, which would flat
 
 > 🔧 **PowerShell** · Mark translated prompts, bump version, regenerate transcript, check leaks
 
+> 🔧 **Write** · `<scratchpad>`
+
+> 🔧 **PowerShell** · Commit docs, open PR, wait for CI
+
+> 🔧 **PowerShell** · Merge docs, release v1.0.0, set repo homepage and topics
+
+<div dir="auto">
+
+`v1.0.0` is out. One last step: regenerating the transcript so it includes the release itself.
+
+</div>
+
+> 🔧 **PowerShell** · Regenerate transcript, PR, merge to main
+
 ---
 
-*1 session(s), 5 developer messages, 120 actions.*
+*1 session(s), 5 developer messages, 124 actions.*
